@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charly Mao | Student Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #faf8f3;
+    --forest: #2c4a3e;
+    --forest-light: #3d6b5a;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --warm-gray: #9a9087;
+    --card-bg: #ffffff;
+    --border: #e8e2d9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0;
+  }
+  nav li a {
+    display: block;
+    padding: 16px 28px;
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+  nav li a:hover {
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  nav li a.active {
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--forest);
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      radial-gradient(circle at 20% 50%, #fff 1px, transparent 1px),
+      radial-gradient(circle at 80% 20%, #fff 1px, transparent 1px),
+      radial-gradient(circle at 60% 80%, #fff 1px, transparent 1px);
+    background-size: 60px 60px, 80px 80px, 100px 100px;
+  }
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .hero-name span {
+    display: block;
+    font-size: 0.45em;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    margin-top: 8px;
+    font-weight: 300;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 auto 12px;
+  }
+
+  /* ── PHOTO GALLERY (hero) ── */
+  .hero-gallery {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .hero-gallery img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(201,168,76,0.5);
+    transition: all 0.4s;
+  }
+  .hero-gallery img:hover {
+    transform: scale(1.06);
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--forest);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+  .section-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .about-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p:first-of-type {
+    font-size: 1.2rem;
+    color: var(--ink);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .tag {
+    padding: 5px 14px;
+    border: 1px solid var(--gold-light);
+    border-radius: 20px;
+    font-size: 0.78rem;
+    color: var(--forest);
+    background: rgba(201,168,76,0.05);
+    letter-spacing: 0.05em;
+  }
+  .dream-quote {
+    margin-top: 32px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.04);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--forest);
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .awards-list {
+    list-style: none;
+    display: grid;
+    gap: 20px;
+  }
+  .award-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .award-item:hover {
+    border-color: var(--gold-light);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transform: translateY(-2px);
+  }
+  .award-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .award-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+  .award-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--forest);
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .award-info p {
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+  }
+
+  /* ── EXTRACURRICULAR ── */
+  #extracurricular {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .ec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .ec-card {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .ec-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+  .ec-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+  .ec-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--forest);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .ec-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .ec-year {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── VOLUNTEERING ── */
+  .vol-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .vol-item {
+    padding: 20px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .vol-item:hover {
+    border-color: var(--gold-light);
+    background: rgba(201,168,76,0.02);
+  }
+  .vol-item h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--forest);
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+  .vol-item span {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+  }
+  .vol-thanks {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--forest);
+    border-radius: 8px;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.8;
+    position: relative;
+  }
+  .vol-thanks::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--gold);
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .vol-thanks p { padding-left: 24px; }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .skill-cat h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--forest);
+    margin-bottom: 20px;
+    font-weight: 400;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .skill-item::before {
+    content: '—';
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .skill-note {
+    margin-top: 28px;
+    padding: 16px 20px;
+    border: 1px dashed var(--gold-light);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── INTERESTS ── */
+  .interest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .interest-card {
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+    background: var(--card-bg);
+  }
+  .interest-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+  .interest-icon {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+  .interest-card h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--forest);
+    font-weight: 400;
+  }
+
+  /* ── REFLECTION ── */
+  #reflection {
+    background: var(--forest);
+    color: #fff;
+  }
+  #reflection .section-label { color: var(--gold); }
+  #reflection .section-title { color: #fff; }
+  .reflection-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 2;
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+  }
+  .reflection-text p { margin-bottom: 24px; }
+  .reflection-highlight {
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+  .reflection-end {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    font-style: normal;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── GOALS ── */
+  #goals {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .goals-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    align-items: center;
+    margin-top: 40px;
+  }
+  .goal-box {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+  }
+  .goal-box.highlight {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #fff;
+  }
+  .goal-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .goal-box p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .goal-box.highlight p { color: rgba(255,255,255,0.7); }
+  .goal-arrow {
+    text-align: center;
+    padding: 0 16px;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    padding: 80px 24px;
+    background: var(--cream);
+  }
+  .contact-email {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--gold-light);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+  }
+  .contact-email:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .contact-sub {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.05em;
+  }
+  .contact-uni {
+    margin-top: 40px;
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 28px;
+    background: var(--forest);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { gap: 0; flex-wrap: nowrap; overflow-x: auto; }
+    nav li a { padding: 14px 16px; font-size: 0.72rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-image { max-width: 280px; margin: 0 auto; display: block; }
+    .ec-grid, .skills-grid, .vol-list, .goals-flow { grid-template-columns: 1fr; }
+    .interest-grid { grid-template-columns: 1fr 1fr; }
+    .goal-arrow { transform: rotate(90deg); }
+    .hero-gallery img { width: 90px; height: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <ul>
+    <li><a href="#about" class="active">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#extracurricular">Activities</a></li>
+    <li><a href="#volunteering">Volunteering</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Maple Leaf School · Class of 2025</p>
+    <h1 class="hero-name">Charly Mao<span>Student Portfolio</span></h1>
+    <p class="hero-sub">University of Sydney — Animal Science</p>
+    <div class="hero-gallery">
+      <img src="photo1.jpg" alt="Charly 1">
+      <img src="photo2.jpg" alt="Charly 2">
+      <img src="photo3.jpg" alt="Charly 3">
+      <img src="photo4.jpg" alt="Charly 4">
+      <img src="photo5.jpg" alt="Charly 5">
+      <img src="photo6.jpg" alt="Charly 6">
+      <img src="photo7.jpg" alt="Charly 7">
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">A Life of Curiosity<br>& Connection</h2>
+  <div class="about-grid">
+    <img class="about-image" src="photo1.jpg" alt="Charly Mao">
+    <div class="about-text">
+      <p>I tend to drift toward the things that move me — mountains, open roads, the pages of a good book, and almost anything with a heartbeat.</p>
+      <p>I am drawn to learning what I'm genuinely passionate about, and I pursue those interests deeply rather than broadly. My dream has always been to build a career that puts me in direct connection with animals — perhaps as a zoologist, a wildlife researcher, or something not yet named.</p>
+      <p>I'm still discovering what that path will look like, but I'm committed to making it real.</p>
+      <div class="tags">
+        <span class="tag">Hiking</span>
+        <span class="tag">Travel</span>
+        <span class="tag">Reading</span>
+        <span class="tag">Animals</span>
+        <span class="tag">Photography</span>
+        <span class="tag">Self-Driven Learning</span>
+      </div>
+      <div class="dream-quote">
+        "A full, vibrant life — one where every day holds something worth getting up for."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section id="achievements">
+  <p class="section-label">Academic Recognition</p>
+  <h2 class="section-title">Awards &<br>Academic Honors</h2>
+  <ul class="awards-list">
+    <li class="award-item reveal">
+      <div class="award-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="award-info">
+        <h4>Academic Star Award</h4>
+        <p>Recognized for outstanding academic performance across multiple subject areas</p>
+      </div>
+    </li>
+    <li class="award-item reveal">
+      <div class="award-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="award-info">
+        <h4>Kangaroo Math Competition — Bronze Medal</h4>
+        <p>Australian Mathematics Competition, demonstrating strong quantitative and problem-solving skills</p>
+      </div>
+    </li>
+    <li class="award-item reveal">
+      <div class="award-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="award-info">
+        <h4>Academic Excellence</h4>
+        <p>Consistent high achievement across honors and AP-level courses throughout high school</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ── EXTRACURRICULAR ── -->
+<section id="extracurricular">
+  <p class="section-label">Beyond the Classroom</p>
+  <h2 class="section-title">Activities &<br>Student Leadership</h2>
+  <div class="ec-grid">
+    <div class="ec-card reveal">
+      <div class="ec-icon">🥏</div>
+      <p class="ec-year">Grade 10 — Grade 11</p>
+      <h4>Ultimate Frisbee — Varsity Team</h4>
+      <p>Joined the school frisbee club and advanced to the varsity team, competing in regional tournaments under professional coaching. Learned teamwork, resilience, and the value of consistent practice.</p>
+    </div>
+    <div class="ec-card reveal">
+      <div class="ec-icon">📋</div>
+      <p class="ec-year">Grade 11 — Grade 12</p>
+      <h4>Student Union — Secretary</h4>
+      <p>Elected as Student Union Secretary in Grade 11, responsible for organizing events, documenting meetings, and coordinating between student groups and school administration. Left in Grade 12 when internal dynamics became unsustainable.</p>
+    </div>
+    <div class="ec-card reveal">
+      <div class="ec-icon">📷</div>
+      <p class="ec-year">Grade 10 — Grade 11</p>
+      <h4>Photography Volunteer</h4>
+      <p>Served as the photographer for multiple school events — New Year's Eve Gala, Voice of Music Concert, Character Day, Sports Day — capturing moments that students and teachers still share today.</p>
+    </div>
+    <div class="ec-card reveal">
+      <div class="ec-icon">🌏</div>
+      <p class="ec-year">Ongoing</p>
+      <h4>Independent Interests</h4>
+      <p>Maintaining a social media account featuring original handmade 3D models. Organizing group trips with friends to explore cultural landmarks and natural scenery across different cities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOLUNTEERING ── -->
+<section id="volunteering">
+  <p class="section-label">Giving Back</p>
+  <h2 class="section-title">Volunteer<br>Experience</h2>
+  <ul class="vol-list">
+    <li class="vol-item reveal">
+      <h5>Volunteer Teaching</h5>
+      <span>2024 — Education Support Program</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Shanghai Museum — Visitor Guide</h5>
+      <span>2025 — Cultural Institution Volunteer</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Changshu Road Metro Station — Guide</h5>
+      <span>2024 — Urban Transit Volunteer</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Traditional Chinese Festivals — Event Volunteer</h5>
+      <span>2024–2025 — School Cultural Events</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Sports Day — Event Volunteer</h5>
+      <span>2024–2025 — Athletics Committee</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Character Day — Photography Volunteer</h5>
+      <span>2024 — School Activity</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>New Year's Eve Gala — Photography Volunteer</h5>
+      <span>2023 — School Event</span>
+    </li>
+    <li class="vol-item reveal">
+      <h5>Voice of Music Concert — Photography Volunteer</h5>
+      <span>2023 — School Event</span>
+    </li>
+  </ul>
+  <div class="vol-thanks">
+    <p>During my time as an outdoor volunteer, I received a thank-you letter from someone I helped. That single letter reminded me why I do this — and it has been the driving force behind every volunteer effort since.</p>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <p class="section-label">What I Bring</p>
+  <h2 class="section-title">Skills &<br>Strengths</h2>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <h4>Creative & Technical</h4>
+      <ul class="skill-list">
+        <li class="skill-item">Handicraft & Arts & Crafts</li>
+        <li class="skill-item">Design Thinking</li>
+        <li class="skill-item">3D Modeling</li>
+        <li class="skill-item">Photography</li>
+        <li class="skill-item">Visual Communication</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <h4>Personal & Soft Skills</h4>
+      <ul class="skill-list">
+        <li class="skill-item">Problem Solving</li>
+        <li class="skill-item">Communication</li>
+        <li class="skill-item">Team Connector — bridging different groups</li>
+        <li class="skill-item">Resilience & Mental Toughness</li>
+        <li class="skill-item">Self-Motivation & Independent Learning</li>
+      </ul>
+    </div>
+  </div>
+  <div class="skill-note">
+    No formal certifications — but every skill listed here has been developed through hands-on experience and genuine interest, not textbooks.
+  </div>
+</section>
+
+<!-- ── INTERESTS ── -->
+<section id="interests">
+  <p class="section-label">What Moves Me</p>
+  <h2 class="section-title">Interests &<br>Passions</h2>
+  <div class="interest-grid">
+    <div class="interest-card reveal">
+      <div class="interest-icon">🥾</div>
+      <h5>Hiking</h5>
+    </div>
+    <div class="interest-card reveal">
+      <div class="interest-icon">✈️</div>
+      <h5>Travel</h5>
+    </div>
+    <div class="interest-card reveal">
+      <div class="interest-icon">📚</div>
+      <h5>Reading</h5>
+    </div>
+    <div class="interest-card reveal">
+      <div class="interest-icon">🐾</div>
+      <h5>Animals</h5>
+    </div>
+  </div>
+</section>
+
+<!-- ── GOALS ── -->
+<section id="goals">
+  <p class="section-label">Looking Ahead</p>
+  <h2 class="section-title">University &<br>Career Goals</h2>
+  <div class="goals-flow">
+    <div class="goal-box">
+      <h4>🎓 University of Sydney</h4>
+      <p>Bachelor of Animal Science — pursuing the path that combines my passion for animals with rigorous academic study in one of the world's leading programs.</p>
+    </div>
+    <div class="goal-arrow">→</div>
+    <div class="goal-box highlight">
+      <h4>🐾 Animal Science Career</h4>
+      <p>Field work, research, conservation, or clinical care — the exact role is still unfolding, but the direction is clear: working with animals, every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── REFLECTION ── -->
+<section id="reflection">
+  <p class="section-label">Honest Words</p>
+  <h2 class="section-title">A Few Thoughts<br>on High School</h2>
+  <div class="reflection-text">
+    <p>If there's one thing I could change about my high school years, it would be choosing a different school. The curriculum shift made getting into top universities significantly harder — and that's a frustration I carry honestly.</p>
+    <p>But if I had to choose whether to redo those four years knowing what I know now? I'd say yes without hesitation. Because the people I met — my friends, my teachers — they made it all worthwhile. They shaped me, pushed me, and turned difficult days into memories I'll carry forever.</p>
+    <p>The friendships I built at Maple Leaf are not something I would trade. <span class="reflection-highlight">And secretly, the best memories of all were the nights sneaking out for hot pot with friends.</span></p>
+    <p class="reflection-end">— Charly Mao · Maple Leaf School · Class of 2025</p>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Contact</h2>
+  <a class="contact-email" href="mailto:333222111@bmy.com">333222111@bmy.com</a>
+  <p class="contact-sub">Feel free to reach out — I'd love to connect</p>
+  <p class="contact-uni">Aspiring Student · University of Sydney 2026</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  Charly Mao · Portfolio 2025 · Made with care
+</footer>
+
+<script>
+  // Scroll-reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(sec => {
+      if (pageYOffset >= sec.offsetTop - 100) cur = sec.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+
+</body>
+</html>
